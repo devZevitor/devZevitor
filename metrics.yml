@@ -1,0 +1,56 @@
+name: Metrics dashboard
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # atualiza todos os dias às 06:00 UTC
+  workflow_dispatch:        # permite rodar manualmente pela aba Actions
+  push:
+    branches: [main]
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: github-metrics.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+
+          # Template dark/terminal — combina com a estética do README
+          template: terminal
+          config_timezone: America/Sao_Paulo
+
+          # Painel principal: header + atividade recente + repositórios em destaque
+          base: header, activity, community, repositories
+          base_indepth: yes
+
+          # Calendário isométrico de contribuições (o "prédio 3D" verde)
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # Hábitos e horários de código
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_days: 14
+          plugin_habits_charts_type: bar
+
+          # Linguagens mais usadas
+          plugin_languages: yes
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+
+          # Tópicos/tecnologias marcadas nos repositórios
+          plugin_topics: yes
+          plugin_topics_mode: icons
+
+          # Conquistas do GitHub (versão compacta)
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_secrets: yes
+
+          # LeetCode (usa o mesmo usuário do seu perfil)
+          plugin_leetcode: yes
+          plugin_leetcode_user: D6UXoxda0S
