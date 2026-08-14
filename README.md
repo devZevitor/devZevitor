@@ -27,7 +27,7 @@
   (ver .github/workflows/metrics.yml). Troque SEU_USUARIO pelo seu username
   do GitHub depois que a Action rodar pela primeira vez.
 -->
-<img src="https://raw.githubusercontent.com/SEU_USUARIO/SEU_USUARIO/main/github-metrics.svg" alt="GitHub metrics dashboard" width="100%"/>
+<img src="https://raw.githubusercontent.com/devZevitor/devZevitor/preview-metrics-actions/github-metrics.svg" alt="GitHub metrics dashboard" width="100%"/>
 
 </div>
 
